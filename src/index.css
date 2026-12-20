@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens — the single source of truth for colour and typography.
+   --------------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Playfair Display Variable", "Playfair Display", Georgia, "Times New Roman", serif;
+
+  /* Midnight foundation */
+  --color-midnight: #04050d;
+  --color-navy-950: #060916;
+  --color-navy-900: #0a1027;
+  --color-navy-800: #121e49;
+
+  /* Champagne gold */
+  --color-gold-100: #fbf2df;
+  --color-gold-200: #f4e0b8;
+  --color-gold-300: #e7c98b;
+  --color-gold-400: #d5ac66;
+  --color-gold-500: #bd9150;
+
+  /* Typography neutrals */
+  --color-ivory: #f7f4ee;
+  --color-mist: #a9b1cc;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background-color: #04050d;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: #04050d;
+    color: #f7f4ee;
+    font-family: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: rgba(231, 201, 139, 0.32);
+    color: #fffaf0;
+  }
+
+  /* Programmatic heading focus for screen readers — no visible ring needed. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Champagne gradient text with a slow, elegant shimmer
+   --------------------------------------------------------------------------- */
+.text-gold-gradient {
+  color: #e7c98b;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .text-gold-gradient {
+    background-image: linear-gradient(
+      100deg,
+      #c9a061 0%,
+      #f4e0b8 20%,
+      #e7c98b 40%,
+      #fff7e6 54%,
+      #e7c98b 68%,
+      #c39a5c 100%
+    );
+    background-size: 220% auto;
+    background-position: 0% 50%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: gold-shimmer 9s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes gold-shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Atmosphere — aurora light, stars, film grain
+   --------------------------------------------------------------------------- */
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.aurora-one {
+  top: -26%;
+  left: -18%;
+  width: 78vw;
+  height: 66vh;
+  background: radial-gradient(closest-side, rgba(46, 72, 170, 0.42), transparent 72%);
+  animation: aurora-one 28s ease-in-out infinite alternate;
+}
+
+.aurora-two {
+  right: -22%;
+  bottom: -24%;
+  width: 70vw;
+  height: 62vh;
+  background: radial-gradient(closest-side, rgba(196, 150, 82, 0.3), transparent 72%);
+  animation: aurora-two 34s ease-in-out infinite alternate;
+}
+
+.aurora-three {
+  top: 28%;
+  left: 30%;
+  width: 55vw;
+  height: 45vh;
+  background: radial-gradient(closest-side, rgba(94, 80, 190, 0.16), transparent 72%);
+  animation: aurora-three 40s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-one {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(9vw, 7vh, 0) scale(1.14);
+  }
+}
+
+@keyframes aurora-two {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+  to {
+    transform: translate3d(-10vw, -6vh, 0) scale(0.94);
+  }
+}
+
+@keyframes aurora-three {
+  from {
+    transform: translate3d(-4vw, 0, 0) scale(0.96);
+  }
+  to {
+    transform: translate3d(6vw, -5vh, 0) scale(1.1);
+  }
+}
+
+.star {
+  position: absolute;
+  border-radius: 9999px;
+  background: #f6e3bc;
+  box-shadow: 0 0 6px rgba(246, 227, 188, 0.55);
+  animation: star-twinkle var(--star-duration, 4s) ease-in-out var(--star-delay, 0s) infinite alternate;
+}
+
+@keyframes star-twinkle {
+  from {
+    transform: scale(0.75);
+  }
+  to {
+    transform: scale(1.2);
+  }
+}
+
+.grain {
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Tiny equaliser on the sound toggle while ambient audio is playing. */
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bounce 0.9s ease-in-out infinite alternate;
+}
+
+.eq-bar-2 {
+  animation-delay: 0.18s;
+  animation-duration: 0.7s;
+}
+
+.eq-bar-3 {
+  animation-delay: 0.34s;
+  animation-duration: 1.05s;
+}
+
+@keyframes eq-bounce {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion — remove decorative motion, keep every bit of content
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .text-gold-gradient {
+    animation: none;
+    background-position: 38% 50%;
+  }
+
+  .aurora {
+    animation: none;
+  }
+}
