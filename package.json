@@ -1,0 +1,43 @@
+{
+  "name": "happy-new-year-2027",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A cinematic, personalised Happy New Year 2027 greeting experience.",
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --pretty",
+    "lint": "oxlint",
+    "test": "vitest",
+    "test:run": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/playfair-display": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "framer-motion": "^14.6.0",
+    "lucide-react": "^1.73.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.3.0",
+    "oxlint": "^1.97.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  }
+}
